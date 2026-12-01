@@ -1,8 +1,6 @@
 <a id="project-overview-added"></a>
 
-[프로젝트 안내](#project-overview-added) · [기존 README 전체 내용](#original-readme-preserved)
-
-# Git & GitHub Quick Reference
+# Git·GitHub 명령 참고서
 
 **Git과 GitHub의 기본 흐름을 정리한 개인 학습 가이드입니다.**
 
