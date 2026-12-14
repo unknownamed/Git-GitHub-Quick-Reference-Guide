@@ -73,4 +73,4 @@ Clone, Fork, Pull Request의 차이는 다음과 같이 정리했습니다.
 └── images/               학습 노트에 쓴 그림과 캡처
 ```
 
-[학습 노트 전체](LEARNING-NOTES.md) · [명령어별 실습 저장소](https://github.com/unknownamed/Git-practice) · [Git 공식 문서](https://git-scm.com/docs)
+[학습 노트 전체](LEARNING-NOTES.md) · [명령어별 실습 저장소](https://github.com/unknownamed/Git-practice) · [커밋 이력 연습장](https://github.com/unknownamed/Git-GitHub-playground) · [Git 공식 문서](https://git-scm.com/docs)
