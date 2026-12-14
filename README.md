@@ -1,22 +1,8 @@
 # Git·GitHub 명령 참고서
 
-**Git과 GitHub의 기본 흐름을 정리한 개인 학습 가이드입니다.**
+Git과 GitHub를 처음 쓰면서 정리한 개인 학습 가이드입니다. 변경 기록, 브랜치, 원격 저장소, Pull Request까지 자주 쓰는 명령을 한 곳에서 찾아볼 수 있습니다.
 
-파일 변경 기록, 브랜치 작업, 원격 저장소 공유, Pull Request의 연결을 빠르게 찾아볼 수 있도록 구성했습니다.
-
-[명령별 설명과 실습 화면](LEARNING-NOTES.md) · [명령어별 실습](https://github.com/unknownamed/Git-practice) · [Git 공식 문서](https://git-scm.com/docs)
-
-## 기본 작업 흐름
-
-```mermaid
-flowchart LR
-    Work[작업 파일 변경] -->|git add| Stage[스테이징]
-    Stage -->|git commit| Commit[로컬 커밋]
-    Commit -->|git push| Remote[원격 저장소]
-    Remote --> PR[Pull Request / 코드 검토]
-```
-
-## 자주 쓰는 명령어
+## 자주 쓰는 명령
 
 | 목적 | 명령어 |
 | --- | --- |
@@ -26,29 +12,65 @@ flowchart LR
 | 변경 기록 저장 | `git commit -m "설명"` |
 | 커밋 목록 확인 | `git log --oneline --graph --decorate` |
 | 새 브랜치 생성·이동 | `git switch -c <브랜치>` |
-| 기존 브랜치 이동 | `git switch <브랜치>` |
-| 현재 브랜치에 다른 브랜치 병합 | `git merge <브랜치>` |
+| 다른 브랜치 병합 | `git merge <브랜치>` |
 | 원격 변경 정보 가져오기 | `git fetch origin` |
 | 원격에 브랜치 올리기 | `git push -u origin <브랜치>` |
-| 특정 커밋의 변경을 새 커밋으로 되돌리기 | `git revert <커밋>` |
+| 커밋을 되돌리는 새 커밋 만들기 | `git revert <커밋>` |
 
-초기 브랜치 이름은 환경 설정에 따라 달라질 수 있습니다. 브랜치가 갈라진 뒤의 병합은 서로 다른 파일을 수정했더라도 항상 fast-forward인 것은 아닙니다.
+```mermaid
+flowchart LR
+    Work[작업 파일 변경] -->|git add| Stage[스테이징]
+    Stage -->|git commit| Commit[로컬 커밋]
+    Commit -->|git push| Remote[원격 저장소]
+    Remote --> PR[Pull Request / 코드 검토]
+```
 
-## Clone · Fork · Pull Request
+`Git` · `GitHub` · `Markdown`
+
+| 항목 | 내용 |
+| --- | --- |
+| 기간 | 2026-05 (첫 커밋 기준) |
+| 형태 | 개인 학습 정리 |
+
+## 주요 내용
+
+| 주제 | 내용 |
+| --- | --- |
+| Git 기본 | `init`, `add`, `commit`, `log`, `revert` |
+| 브랜치 | 생성, 이동, 병합, 충돌이 생기는 경우 |
+| GitHub | `clone`, `pull`, `push`, 원격 저장소 연결 |
+| 협업 | Fork, Pull Request, `.gitignore` |
+
+Clone, Fork, Pull Request의 차이는 다음과 같이 정리했습니다.
 
 | 개념 | 의미 |
 | --- | --- |
 | Clone | 저장소를 내 컴퓨터에 복제 |
 | Fork | GitHub 계정 아래에 원본과 연결된 별도 저장소 생성 |
-| Pull Request | 브랜치 변경 사항을 원본 저장소에 반영하도록 제안하고 검토 |
+| Pull Request | 브랜치의 변경을 원본 저장소에 반영해 달라고 제안하고 검토 |
 
-## 팀원의 이슈를 내 포크에서 고치는 경우
+### 팀원의 이슈를 내 포크에서 고치는 경우
 
-공동 작업 중인 저장소를 처음 받았을 때는 먼저 `git remote -v`로 어느 주소가 내 포크이고 어느 주소가 팀 원본인지 확인합니다. 내 포크를 복제한 경우 보통 `origin`이 내 저장소입니다. 팀 원본에 `upstream`이라는 이름을 붙였다면, `git fetch upstream`으로 팀의 브랜치 정보를 가져와 현재 작업과 차이를 볼 수 있습니다.
+1. `git remote -v`로 `origin`(내 포크)과 팀 원본의 주소를 구분합니다.
+2. 팀 원본을 `upstream`으로 추가했다면 `git fetch upstream`으로 최신 브랜치를 가져와 차이를 봅니다.
+3. 작업 브랜치에서 수정을 커밋하고 내 포크에 올립니다.
+4. Pull Request에서 기준 저장소가 팀 원본인지, 비교 브랜치가 내가 올린 수정인지 확인하고 요청합니다.
 
-수정은 작업 브랜치에서 커밋하고 그 브랜치를 내 포크에 올립니다. PR에서는 **기준 저장소·브랜치가 팀 원본인지**, **비교 브랜치가 내가 올린 수정인지**를 대조합니다. 이 구분 덕분에 변경을 제안한 사람과 병합을 결정한 사람의 작업이 각각 기록됩니다. 같은 흐름을 사용한 수업 사례에서는 이슈가 요청한 두 변경이 한 PR에 어떻게 담겼는지 볼 수 있습니다. [명령별 학습 기록](LEARNING-NOTES.md) · [수업에서 병합된 실제 PR](https://github.com/Dicaf25/2025OSSW/pull/4/files)
+이 흐름으로 병합된 수업 실습 사례는 [Dicaf25/2025OSSW PR #4](https://github.com/Dicaf25/2025OSSW/pull/4/files)에서 볼 수 있습니다.
 
-## 함께 보기
+## 참고
 
-- [원본 학습 기록](LEARNING-NOTES.md): 개념 설명, 브랜치·커밋·GitHub 이미지
-- [Git-practice](https://github.com/unknownamed/Git-practice): ADD·COMMIT·PUSH·MERGE·RESET·TAG·REVERT 기록
+- 브랜치 이름은 환경 설정에 따라 `main` 또는 `master`일 수 있습니다.
+- 브랜치가 갈라진 뒤의 병합은 서로 다른 파일을 고쳤더라도 항상 fast-forward가 되지는 않습니다.
+
+## 구조
+
+```text
+.
+├── README.md             명령 참고표
+├── LEARNING-NOTES.md     개념 설명과 GitHub 화면 캡처가 담긴 학습 노트
+├── docs/learning-notes.md  학습 노트의 이전 README 판
+└── images/               학습 노트에 쓴 그림과 캡처
+```
+
+[학습 노트 전체](LEARNING-NOTES.md) · [명령어별 실습 저장소](https://github.com/unknownamed/Git-practice) · [Git 공식 문서](https://git-scm.com/docs)
